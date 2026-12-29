@@ -24,4 +24,4 @@ This repo holds a **fictional, fully redacted sample** of the kind of report my 
 
 ## Contact
 
-Oak Glen Tech Solutions · [oakglentech.com](https://oakglentech.com) · je.rogers@oakglentech.com
+Oak Glen Tech Solutions · [oakglentech.com](https://oakglentech.com)
