@@ -17,13 +17,13 @@
 
 ## Executive summary
 
-We checked Example Dental Office's accounts, email security, computers, network, and backups. The overall score was **62 / 100 (example data)**. The most important issues were a remote desktop service reachable from the internet, missing email authentication records, and accounts without multi-factor authentication (MFA).
+We checked Example Dental Office's accounts, email security, computers, network, and backups. The overall score was **49 / 100 (example data)** because of the critical Remote Desktop failure. The most important issues were a remote desktop service reachable from the internet, missing email authentication records, and accounts without multi-factor authentication (MFA).
 
 Most fixes are configuration changes that don't need new hardware. After the first round of fixes, a re-scan showed clear improvement in the identity category (example data below).
 
-**Overall score: 62 / 100 (example data)** · 41 passed · 12 warnings · 5 failed
+**Overall score: 49 / 100 (example data)** · 41 passed · 12 warnings · 5 failed
 
-> **How to read the score:** Each check is scored PASS (1 point), WARN (0.5), or FAIL (0), then averaged. Any FAIL caps the overall score at 69, and a critical FAIL caps it at 49, so a score of 70 or higher always means no failures are open. The score helps set priorities. It is not a guarantee of security.
+> **How to read the score:** Each check is scored PASS (1 point), WARN (0.5), or FAIL (0), then averaged. Any FAIL caps the overall score at 69, and a critical FAIL caps it at 49, so a score of 70 or higher always means no failures are open. The score helps set priorities. It is not a guarantee of security. Scores are out of 100 and rounded to the nearest whole number. Category scores are the plain averages for that category; the caps apply only to the overall score, which combines all checks.
 
 ---
 
@@ -54,12 +54,14 @@ Most fixes are configuration changes that don't need new hardware. After the fir
 
 | Category | Score | Passed | Warnings | Failed |
 | --- | --- | --- | --- | --- |
-| Identity | 69 / 100 | 6 | 2 | 2 |
-| Email and DNS | 55 / 100 | 2 | 1 | 2 |
-| Endpoints | 74 / 100 | 18 | 5 | 0 |
-| Network | 58 / 100 | 10 | 3 | 1 |
-| Backups | 50 / 100 | 5 | 1 | 0 |
-| **Overall** | **62 / 100** | **41** | **12** | **5** |
+| Identity | 70 / 100 | 6 | 2 | 2 |
+| Email and DNS | 50 / 100 | 2 | 1 | 2 |
+| Endpoints | 89 / 100 | 18 | 5 | 0 |
+| Network | 82 / 100 | 10 | 3 | 1 |
+| Backups | 92 / 100 | 5 | 1 | 0 |
+| **Overall** | **49 / 100** | **41** | **12** | **5** |
+
+Overall average before the cap (example data): (41 + 0.5 × 12) ÷ 58 = 47 / 58, or **81 / 100**. The critical Remote Desktop failure caps the reported overall score at **49 / 100 (example data)**.
 
 ---
 
@@ -105,14 +107,16 @@ Device names in the working report are replaced with labels such as `HOST-1` in 
 
 After the office approved the first round of fixes, we re-ran the same checks.
 
-| Category | Before | After |
-| --- | --- | --- |
-| Identity | 69 / 100 | 94 / 100 |
-| Email and DNS | 55 / 100 | 80 / 100 |
-| Endpoints | 74 / 100 | 82 / 100 |
-| Network | 58 / 100 | 85 / 100 |
-| Backups | 50 / 100 | 50 / 100 |
-| **Overall** | **62 / 100** | **69 / 100** |
+| Category | Before | After (example data) | After: passed | After: warnings | After: failed |
+| --- | --- | --- | --- | --- | --- |
+| Identity | 70 / 100 | 85 / 100 | 8 | 1 | 1 |
+| Email and DNS | 50 / 100 | 80 / 100 | 3 | 2 | 0 |
+| Endpoints | 89 / 100 | 91 / 100 | 19 | 4 | 0 |
+| Network | 82 / 100 | 89 / 100 | 11 | 3 | 0 |
+| Backups | 92 / 100 | 92 / 100 | 5 | 1 | 0 |
+| **Overall** | **49 / 100** | **69 / 100** | **46** | **11** | **1** |
+
+Overall re-scan average before the cap (example data): (46 + 0.5 × 11) ÷ 58 = 51.5 / 58, or **89 / 100**. Because a non-critical failure remains open, the reported overall re-scan score is capped at **69 / 100 (example data)**.
 
 **What changed (example):**
 
@@ -124,7 +128,8 @@ After the office approved the first round of fixes, we re-ran the same checks.
 
 **Still open (example):**
 
-- Backups have not yet had a restore test, so the overall score stays capped while that item is open.
+- The shared front-desk login remains a FAIL, so the overall score stays capped at 69 (example data).
+- Backups have not yet had a restore test. This remains a WARN.
 - Guest Wi-Fi separation is scheduled for the next visit.
 
 ---
